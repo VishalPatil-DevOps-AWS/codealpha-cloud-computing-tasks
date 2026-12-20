@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Redundancy Removal System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🗂️ Data Redundancy Removal System</h1>
+    <p>Every new entry is validated against existing data and classified as
+       <b>UNIQUE</b>, <b>REDUNDANT</b> or <b>FALSE POSITIVE</b> before it is stored.
+       Only unique, verified entries are appended to the database.</p>
+  </header>
+
+  <section class="stats">
+    <div class="card"><span>{{ stats.total_records }}</span>Total records</div>
+    <div class="card"><span>{{ stats.total_attempts }}</span>Submissions checked</div>
+    <div class="card red"><span>{{ stats.duplicates_blocked }}</span>Duplicates blocked</div>
+    <div class="card amber"><span>{{ stats.false_positives_allowed }}</span>False positives allowed</div>
+    <div class="card"><span>{{ stats.redundancy_percent }}%</span>Redundancy rate</div>
+  </section>
+
+  {% if result %}
+  <div class="alert {{ status|lower }}">
+    <strong>{{ status.replace('_', ' ') }}:</strong> {{ result }}
+  </div>
+  {% endif %}
+
+  <main>
+    <section class="panel">
+      <h2>Add a record</h2>
+      <form method="post" action="{{ url_for('add') }}">
+        <label>Full name <input name="name" required placeholder="e.g. Aarav Sharma"></label>
+        <label>Email <input name="email" type="email" required placeholder="e.g. aarav@example.com"></label>
+        <label>Phone (10 digits) <input name="phone" required placeholder="e.g. 9876543210"></label>
+        <label>City <input name="city" required placeholder="e.g. Pune"></label>
+        <button type="submit">Validate &amp; add</button>
+      </form>
+      <form method="post" action="{{ url_for('seed') }}">
+        <button type="submit" class="secondary">Load demo data</button>
+      </form>
+      <p class="hint">Try it: load demo data, add the same person again (blocked as
+        REDUNDANT), then add a different person with a similar name in the same
+        city but a different email &amp; phone (allowed as FALSE POSITIVE).</p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Stored records (unique &amp; verified only)</h2>
+      <form method="get" class="search">
+        <input name="q" value="{{ q }}" placeholder="Search name, email, phone or city…">
+        <button type="submit" class="secondary">Search</button>
+      </form>
+      {% if records %}
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Class</th></tr></thead>
+        <tbody>
+        {% for r in records %}
+          <tr>
+            <td>{{ r.id }}</td><td>{{ r.name }}</td><td>{{ r.email }}</td>
+            <td>{{ r.phone }}</td><td>{{ r.city }}</td>
+            <td><span class="badge {{ r.classification|lower }}">{{ r.classification.replace('_', ' ') }}</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="hint">No records yet. Load the demo data or add one.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>CodeAlpha Cloud Computing — Task 1 · Flask + SQLAlchemy (SQLite locally, AWS RDS MySQL in the cloud)</footer>
+</body>
+</html>
