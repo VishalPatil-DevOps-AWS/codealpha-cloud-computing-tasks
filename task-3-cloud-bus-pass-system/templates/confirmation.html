@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h2>✅ Booking Confirmed</h2>
+<div class="card">
+ <p class="big">{{ booking.ticket_id }}</p>
+ <p>Verification code: <span class="big">{{ verification_code }}</span></p>
+ <p class="err">Save this code — it is shown only once and is needed to verify / cancel your ticket.</p>
+ <table>
+  <tr><th>Passenger</th><td>{{ booking.passenger_name }}</td></tr>
+  <tr><th>Route</th><td>{{ booking.source }} → {{ booking.destination }} ({{ booking.bus_no }})</td></tr>
+  <tr><th>Date / Departure</th><td>{{ booking.travel_date }} · {{ booking.departure_time }}</td></tr>
+  <tr><th>Seats</th><td>{{ booking.seats }}</td></tr>
+  <tr><th>Total fare paid</th><td><b>₹{{ booking.total_fare }}</b> (₹{{ booking.fare_per_seat }} × {{ booking.seats }})</td></tr>
+  <tr><th>Status</th><td>{{ booking.status }}</td></tr>
+ </table>
+</div>{% endblock %}

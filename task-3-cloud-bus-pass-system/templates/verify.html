@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h2>Verify Ticket (Conductor / Gate)</h2>
+<div class="card">
+ <form method="post">
+  <input name="ticket_id" placeholder="Ticket ID" required>
+  <input name="verification_code" placeholder="Verification code" required>
+  <button>Verify</button>
+ </form>
+ {% if result == 'VALID' %}<p class="ok">✅ VALID TICKET — {{ booking.passenger_name }},
+   {{ booking.source }} → {{ booking.destination }}, {{ booking.travel_date }},
+   {{ booking.seats }} seat(s).</p>
+ {% elif result == 'CANCELLED' %}<p class="err">⛔ This ticket was CANCELLED. Do not allow travel.</p>
+ {% elif result == 'INVALID' %}<p class="err">❌ INVALID — ticket ID / verification code do not match.</p>
+ {% endif %}
+</div>{% endblock %}

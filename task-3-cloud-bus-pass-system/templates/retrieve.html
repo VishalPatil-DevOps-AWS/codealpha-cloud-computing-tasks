@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block content %}
+<h2>Retrieve / Manage My Ticket</h2>
+<div class="card">
+ {% if message %}<p class="ok">{{ message }}</p>{% endif %}
+ {% if error %}<p class="err">{{ error }}</p>{% endif %}
+ <form method="post" action="{{ url_for('retrieve') }}">
+  <input name="ticket_id" placeholder="Ticket ID (e.g. BP-1A2B3C4D)" required>
+  <input name="phone" placeholder="Phone used while booking" required>
+  <button>Retrieve Ticket</button>
+ </form>
+</div>
+{% if booking %}<div class="card">
+ <p class="big">{{ booking.ticket_id }}</p>
+ <table>
+  <tr><th>Passenger</th><td>{{ booking.passenger_name }}</td></tr>
+  <tr><th>Route</th><td>{{ booking.source }} → {{ booking.destination }} ({{ booking.bus_no }})</td></tr>
+  <tr><th>Date / Departure</th><td>{{ booking.travel_date }} · {{ booking.departure_time }}</td></tr>
+  <tr><th>Seats</th><td>{{ booking.seats }}</td></tr>
+  <tr><th>Total fare</th><td>₹{{ booking.total_fare }}</td></tr>
+  <tr><th>Status</th><td><b>{{ booking.status }}</b></td></tr>
+ </table>
+ {% if booking.status == 'CONFIRMED' %}
+ <form method="post" action="{{ url_for('cancel') }}" style="margin-top:12px">
+  <input type="hidden" name="ticket_id" value="{{ booking.ticket_id }}">
+  <input name="verification_code" placeholder="Verification code" required>
+  <button style="background:#b3261e">Cancel Booking</button>
+ </form>{% endif %}
+</div>{% endif %}
+{% endblock %}

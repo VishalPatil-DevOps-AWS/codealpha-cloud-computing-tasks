@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<h2>Available Buses</h2>
+<form class="card" method="get">
+ <input name="source" placeholder="From" value="{{ source }}">
+ <input name="destination" placeholder="To" value="{{ destination }}">
+ <input type="date" name="date" value="{{ travel_date }}" min="{{ today }}">
+ <button>Search</button>
+</form>
+<div class="card"><table>
+<tr><th>Bus</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Fare</th><th>Seats left ({{ travel_date }})</th><th></th></tr>
+{% for r in routes %}<tr>
+ <td>{{ r.bus_no }}</td><td><b>{{ r.source }} → {{ r.destination }}</b></td>
+ <td>{{ r.departure_time }}</td><td>{{ r.arrival_time }}</td><td>₹{{ r.fare }}</td>
+ <td>{% if r.seats_available > 0 %}{{ r.seats_available }} / {{ r.total_seats }}
+     {% else %}<span class="soldout">Sold out</span>{% endif %}</td>
+ <td>{% if r.seats_available > 0 %}<a class="btn" href="{{ url_for('book', route_id=r.id, date=travel_date) }}">Book</a>{% endif %}</td>
+</tr>{% else %}<tr><td colspan="7">No routes match your search.</td></tr>{% endfor %}
+</table></div>
+<p class="muted">Fares are fixed by the server. Your ticket is stored safely in the cloud —
+even if you lose the printout, retrieve it anytime with your ticket ID + phone number.</p>
+{% endblock %}

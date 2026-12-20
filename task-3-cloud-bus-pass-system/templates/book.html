@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<h2>Book: {{ route.source }} → {{ route.destination }}</h2>
+<div class="card">
+ <p>Bus <b>{{ route.bus_no }}</b> · Departs <b>{{ route.departure_time }}</b> ·
+ Arrives {{ route.arrival_time }} · Fare <b>₹{{ route.fare }}</b> per seat ·
+ <b>{{ seats_available }}</b> seat(s) left on {{ travel_date }}</p>
+ {% if error %}<p class="err">{{ error }}</p>{% endif %}
+ <form method="post">
+  <input name="passenger_name" placeholder="Passenger name" required><br>
+  <input name="phone" placeholder="Phone number" required><br>
+  <label>Travel date <input type="date" name="date" value="{{ travel_date }}" min="{{ today }}" required></label><br>
+  <label>Seats <input type="number" name="seats" value="1" min="1" max="10" required></label><br>
+  <button>Confirm Booking</button>
+ </form>
+ <p class="muted">Total fare is calculated on the server (fare × seats) — it cannot be changed from the browser.</p>
+</div>{% endblock %}

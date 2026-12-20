@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Cloud Bus Pass{% endblock %}</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6fb;color:#1c2430}
+ header{background:#1447a6;color:#fff;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+ header b{font-size:20px} header a{color:#dbe7ff;text-decoration:none}
+ main{max-width:920px;margin:24px auto;padding:0 16px}
+ .card{background:#fff;border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 4px #0002}
+ table{width:100%;border-collapse:collapse} th,td{padding:9px;text-align:left;border-bottom:1px solid #e5e9f2}
+ input{padding:9px;border:1px solid #b9c4d6;border-radius:6px;margin:4px 4px 4px 0}
+ button,.btn{background:#1447a6;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+ .err{background:#fde8e8;color:#8a1414;padding:10px;border-radius:6px}
+ .ok{background:#e5f6e8;color:#14551f;padding:10px;border-radius:6px}
+ .big{font-size:22px;font-weight:700;letter-spacing:1px}
+ .muted{color:#5b6b82} .soldout{color:#b00;font-weight:600}
+</style></head><body>
+<header><b>🚌 Cloud Bus Pass System</b>
+ <a href="{{ url_for('index') }}">Routes &amp; Booking</a>
+ <a href="{{ url_for('retrieve') }}">Retrieve Ticket</a>
+ <a href="{{ url_for('verify') }}">Verify Ticket</a></header>
+<main>{% block content %}{% endblock %}</main>
+</body></html>

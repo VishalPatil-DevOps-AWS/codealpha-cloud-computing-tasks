@@ -1,0 +1,15 @@
+services:
+  bus-pass:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: "change-this-in-production"
+      DATABASE_PATH: /data/bus_pass.db
+    volumes:
+      - bus-data:/data
+    restart: unless-stopped
+    # Scale stateless app instances locally, e.g.:
+    #   docker compose up --scale bus-pass=3   (put a load balancer in front)
+volumes:
+  bus-data:
