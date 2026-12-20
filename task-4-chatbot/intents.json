@@ -1,0 +1,254 @@
+{
+    "intents": [
+        {
+            "patterns": [
+                "hello",
+                "hi there",
+                "hey",
+                "good morning",
+                "good afternoon",
+                "namaste",
+                "hello support team"
+            ],
+            "responses": [
+                "Hello! Welcome to CloudNova. How can I help you today \u2014 pricing, services, or support?",
+                "Hi there! Ask me about our cloud plans, pricing, migration, or support."
+            ],
+            "tag": "greeting"
+        },
+        {
+            "patterns": [
+                "bye",
+                "goodbye",
+                "see you later",
+                "that is all thanks",
+                "close chat",
+                "i am done"
+            ],
+            "responses": [
+                "Goodbye! Thanks for visiting CloudNova. Come back anytime.",
+                "Bye for now \u2014 we're here 24x7 if you need help."
+            ],
+            "tag": "goodbye"
+        },
+        {
+            "patterns": [
+                "thank you",
+                "thanks a lot",
+                "that helped",
+                "great help",
+                "thank you so much",
+                "perfect thanks"
+            ],
+            "responses": [
+                "You're welcome! Anything else I can help with?",
+                "Happy to help! Let me know if you need anything more."
+            ],
+            "tag": "thanks"
+        },
+        {
+            "patterns": [
+                "what services do you offer",
+                "which cloud services are available",
+                "what do you provide",
+                "list your services",
+                "do you offer hosting and storage",
+                "what products do you sell"
+            ],
+            "responses": [
+                "We offer cloud hosting, virtual servers (VPS), object storage, managed databases, cloud backup, and migration services. Which one would you like details on?",
+                "Our services: Cloud Servers, Storage, Managed Databases, Backup & Disaster Recovery, and Cloud Migration."
+            ],
+            "tag": "services"
+        },
+        {
+            "patterns": [
+                "what is the pricing",
+                "how much does it cost",
+                "show me your plans and prices",
+                "price of cloud server",
+                "monthly charges",
+                "what are your rates",
+                "cost per month"
+            ],
+            "responses": [
+                "Plans start at \u20b9499/month (Starter: 2 vCPU, 4 GB RAM, 80 GB SSD), \u20b91,299/month (Growth), and \u20b92,999/month (Business). All plans include free SSL and daily backups.",
+                "Our pricing: Starter \u20b9499/mo, Growth \u20b91,299/mo, Business \u20b92,999/mo. No hidden charges \u2014 you only pay for what you use."
+            ],
+            "tag": "pricing"
+        },
+        {
+            "patterns": [
+                "is there a free trial",
+                "can i try before buying",
+                "free demo available",
+                "trial period",
+                "do you give free credits"
+            ],
+            "responses": [
+                "Yes! Every new account gets a 14-day free trial with full features \u2014 no credit card required. Sign up on the pricing page to start."
+            ],
+            "tag": "free_trial"
+        },
+        {
+            "patterns": [
+                "how to migrate to cloud",
+                "migrate my website to your cloud",
+                "cloud migration service",
+                "move my server to cloud",
+                "migration support and downtime"
+            ],
+            "responses": [
+                "Our team migrates your website/server to CloudNova free of cost, usually within 24\u201348 hours with near-zero downtime. Share your current hosting details and we'll plan it."
+            ],
+            "tag": "cloud_migration"
+        },
+        {
+            "patterns": [
+                "what are your support timings",
+                "when is support available",
+                "working hours",
+                "are you open on sunday",
+                "support timing",
+                "business hours"
+            ],
+            "responses": [
+                "Our support team is available 24x7, including Sundays and holidays \u2014 via live chat, email, and phone."
+            ],
+            "tag": "support_hours"
+        },
+        {
+            "patterns": [
+                "how can i contact you",
+                "contact number",
+                "your email address",
+                "customer care number",
+                "how to reach support team",
+                "phone number"
+            ],
+            "responses": [
+                "You can reach us at support@cloudnova.example or call 1800-000-0000 (toll-free, 24x7). You can also use this chat anytime."
+            ],
+            "tag": "contact"
+        },
+        {
+            "patterns": [
+                "what is your refund policy",
+                "i want a refund",
+                "money back guarantee",
+                "cancel and get refund",
+                "refund process and time"
+            ],
+            "responses": [
+                "We offer a 30-day money-back guarantee on all plans. Refunds are processed to the original payment method within 5\u20137 business days after cancellation."
+            ],
+            "tag": "refund"
+        },
+        {
+            "patterns": [
+                "track my order",
+                "where is my order",
+                "order status",
+                "my service is not activated yet",
+                "when will my server be ready",
+                "check activation status"
+            ],
+            "responses": [
+                "You can check order/activation status in your dashboard under 'My Orders'. Most servers activate within 5\u201310 minutes of payment. Share your order ID and support can check instantly."
+            ],
+            "tag": "order_tracking"
+        },
+        {
+            "patterns": [
+                "which payment methods do you accept",
+                "can i pay by upi",
+                "payment options",
+                "do you accept credit card",
+                "pay via net banking"
+            ],
+            "responses": [
+                "We accept UPI, credit/debit cards, net banking, and popular wallets. GST invoice is generated automatically after payment."
+            ],
+            "tag": "payment_methods"
+        },
+        {
+            "patterns": [
+                "how secure is my data",
+                "data security and encryption",
+                "is my data safe on cloud",
+                "do you provide ssl certificate",
+                "security features"
+            ],
+            "responses": [
+                "Your data is protected with AES-256 encryption at rest, TLS in transit, free SSL, firewall, and daily backups in Tier-III data centres."
+            ],
+            "tag": "security"
+        },
+        {
+            "patterns": [
+                "do you take backups",
+                "backup and restore options",
+                "how often is backup taken",
+                "restore my deleted data",
+                "disaster recovery plan"
+            ],
+            "responses": [
+                "Automatic daily backups are included in every plan and retained for 30 days. You can restore any backup in one click from the dashboard."
+            ],
+            "tag": "backup"
+        },
+        {
+            "patterns": [
+                "how to upgrade my plan",
+                "increase ram and storage",
+                "scale my server",
+                "change to a bigger plan",
+                "upgrade or downgrade subscription"
+            ],
+            "responses": [
+                "You can upgrade/downgrade anytime from Dashboard \u2192 My Plan \u2192 Change Plan. Scaling takes effect in minutes and you're charged only the difference."
+            ],
+            "tag": "upgrade_plan"
+        },
+        {
+            "patterns": [
+                "any discount or offer",
+                "coupon code available",
+                "student discount",
+                "annual plan offer",
+                "promo code"
+            ],
+            "responses": [
+                "Yes \u2014 annual billing saves 20%, and students get an extra 10% off with a valid ID proof. Current offers are shown on the pricing page."
+            ],
+            "tag": "discount"
+        },
+        {
+            "patterns": [
+                "talk to a human",
+                "connect me to an agent",
+                "i want to speak to a person",
+                "live agent please",
+                "escalate my issue"
+            ],
+            "responses": [
+                "Sure \u2014 connecting you to a human agent. Average wait time is under 2 minutes. Meanwhile, you can also call 1800-000-0000."
+            ],
+            "tag": "human_agent"
+        },
+        {
+            "patterns": [
+                "my website is down",
+                "server not working",
+                "website loading very slow",
+                "error on my site",
+                "server downtime issue",
+                "my site is not opening"
+            ],
+            "responses": [
+                "Sorry about that! Please check Dashboard \u2192 Server Status first. If it shows an issue, raise a priority ticket or call 1800-000-0000 \u2014 our engineers respond within 15 minutes for downtime."
+            ],
+            "tag": "technical_issue"
+        }
+    ]
+}
